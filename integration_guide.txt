@@ -1,0 +1,34 @@
+
+// === Integration Guide ===
+// 1) Add the three Swift files to your target: touchtest1.swift, touchtest2.swift, touchtest3.swift
+// 2) In your MainView (wordrootApp.swift), add three NavigationLinks to the Demo views OR
+//    construct TouchTestXView with your real data.
+//
+// Example buttons in MainView:
+/*
+NavigationStack {
+  VStack(spacing: 20) {
+    NavigationLink("test1 (선택 모드 + 탭확장)") { TouchTest1Demo() }
+    NavigationLink("test2 (두 번 탭 시작/끝)") { TouchTest2Demo() }
+    NavigationLink("test3 (칩 오버레이 병합)") { TouchTest3Demo() }
+  }
+  .padding()
+  .navigationTitle("wordrootApp tests")
+}
+*/
+
+// 3) 실제 데이터 연결 (wordno 순의 wordexam1/wordkexam1만 사용):
+//    아래 예제에서 entries는 기존의 RootEntry 배열(또는 유사 구조)이라고 가정합니다.
+/*
+let items: [WordItem] = entries
+    .sorted(by: { $0.wordno < $1.wordno })
+    .map { WordItem(wordno: $0.wordno, eng: $0.wordexam1, kor: $0.wordkexam1) }
+
+// 이제 각 테스트 화면으로 전달:
+TouchTest1View(items: items)
+TouchTest2View(items: items)
+TouchTest3View(items: items)
+*/
+
+// 4) iOS 기본 텍스트 선택과 충돌 방지를 위해, 이 예제들은 모두 커스텀 토큰 칩을 사용합니다.
+//    실제 토크나이저(품사기반, 구문 단위 등)가 있으면 tokenize(_:)만 교체하세요.
